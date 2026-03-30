@@ -1,0 +1,46 @@
+Metadata-Version: 2.4
+Name: clawgraph
+Version: 0.1.0
+Summary: Runtime Fact Graph + Assembly Plugin MVP (Occupancy scenario).
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Provides-Extra: dev
+Requires-Dist: pytest>=8.4.1; extra == "dev"
+
+# ClawGraph MVP (Occupancy)
+
+ClawGraph is a runtime fact graph + assembly plugin MVP. It projects runtime objects into a minimal graph and runs a closed loop from event to action using a profile/assembly plugin.
+
+## Runtime Fact Graph (V0.1)
+
+**Objects**
+- `Gateway`, `Ingress`, `Node`, `Capability`, `Session`, `Event`, `Action`, `Agent`
+
+**Relations**
+- `HAS_INGRESS`, `HAS_NODE`, `EXPOSES`, `RECEIVED_IN`, `BOUND_TO_SESSION`, `HANDLED_BY`, `TRIGGERS`, `INVOKES`, `EXECUTED_ON`, `REPORTS`
+
+## Quick Start
+
+```bash
+cd /Users/xiaoyatao/clawgraph
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
+
+## Example
+
+```python
+from clawgraph.plugins.occupancy import OccupancyPlugin
+from clawgraph.compile.builder import ClawGraphBuilder
+from clawgraph.runtime.types import Observation
+
+plugin = OccupancyPlugin()
+runtime = ClawGraphBuilder().with_gateway("gateway-1").with_plugin(plugin).compile()
+
+observation = Observation(source="ingress-1", payload={"room": "301", "occupied": True})
+actions = runtime.ingest_observation(observation)
+
+print([a.type for a in actions])
+```

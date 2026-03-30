@@ -1,0 +1,9 @@
+.DS_Store
+.env.sidecar
+.sidecar_state.json
+.venv/
+__pycache__/
+*.pyc
+
+1.py
+.pytest_cache/
